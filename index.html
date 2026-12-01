@@ -54,6 +54,15 @@ section>*{position:relative;z-index:2}
 .sig{font-size:44px;margin-top:20px}
 #toggle{position:fixed;top:14px;right:14px;z-index:20;border:0;background:#fff;border-radius:30px;padding:8px 14px;font:700 14px Cairo;color:var(--p4);box-shadow:0 4px 12px #0002;display:none}
 .divider{font-size:26px;letter-spacing:10px;color:var(--p3);margin:14px 0}
+
+.vwrap{position:relative;width:min(68vw,300px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px #b3406a55;background:#000;margin:18px 0;border:6px solid #fff}
+.vwrap video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ff8fb333,#e8508a55);border:0;cursor:pointer;transition:opacity .4s}
+.vplay span{width:84px;height:84px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px #e8508a88;animation:beat 1.6s infinite}
+.vplay svg{width:36px;height:36px;margin-left:6px}
+.vwrap.playing .vplay{opacity:0;pointer-events:none}
+.msgcard{background:#fffaf6;border:2px solid var(--p3);border-radius:28px;padding:30px 22px;max-width:460px;box-shadow:0 16px 40px #e8508a33;margin-top:14px}
+.msgcard p{direction:rtl;text-align:center;font-family:Cairo,sans-serif;font-weight:700;font-size:clamp(21px,5.6vw,26px);line-height:2;color:var(--ink)}
 </style></head>
 <body class="locked">
 <div id="gate">
@@ -137,6 +146,25 @@ section>*{position:relative;z-index:2}
  <p class="sub en reveal">Happy birthday, Mariomty. ✿</p>
 </section>
 
+<section id="s9">
+ <div class="hand tag reveal">a little movie for you</div>
+ <h2 class="en reveal">Mariomty, the movie</h2>
+ <div class="ar big reveal" style="font-size:30px">فيلم ماريومتي</div>
+ <div class="vwrap reveal" id="vwrap"><video id="bv" playsinline preload="none" poster="8-poster.jpg" src="7-mariam-birthday-d1-send.mp4"></video><button class="vplay" id="vbtn" aria-label="Play with sound"><span><svg viewBox="0 0 24 24" fill="#e8508a"><path d="M6 4l14 8-14 8z"/></svg></span></button></div>
+ <p class="sub en reveal">Tap play. Sound on.</p>
+ <p class="sub ar reveal">اضغطي تشغيل. والصوت شغال.</p>
+</section>
+
+<section id="s10">
+ <div class="hand tag reveal">from Amer ♡</div>
+ <div class="msgcard reveal"><p>كل سنة وانتي طيبة يا بنتي وحبيبتي ومرااااتي مستقبلا 😂 ماريوووو مريووومتي ربنا يحميكي ويخليكي ليا طول العمر وتفضلي عاملالي مشاكل مع ماما يا بتاعه المشاكل يمقلب بس بجد ربنا يخليكي لياااا ونفضل مع بعض بحب هزارنا مع بعض توأمي من يوم ولاتك بحبك اويييي 🥹♥️♥️♥️🫂</p></div>
+</section>
+
+
+<script>(function(){var w=document.getElementById('vwrap'),v=document.getElementById('bv'),b=document.getElementById('vbtn');
+b.addEventListener('click',function(){v.muted=false;v.controls=true;var p=v.play();w.classList.add('playing');if(p&&p.catch)p.catch(function(){w.classList.remove('playing')})});
+v.addEventListener('ended',function(){w.classList.remove('playing')});
+document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause()})})();</script>
 <script>const q=new URLSearchParams(location.search);
 const shot=q.get('shot');
 const hc=document.getElementById('hearts');

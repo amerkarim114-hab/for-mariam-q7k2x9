@@ -63,6 +63,26 @@ section>*{position:relative;z-index:2}
 .vwrap.playing .vplay{opacity:0;pointer-events:none}
 .msgcard{background:#fffaf6;border:2px solid var(--p3);border-radius:28px;padding:30px 22px;max-width:460px;box-shadow:0 16px 40px #e8508a33;margin-top:14px}
 .msgcard p{direction:rtl;text-align:center;font-family:Cairo,sans-serif;font-weight:700;font-size:clamp(21px,5.6vw,26px);line-height:2;color:var(--ink)}
+
+#s10{overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff4f8,#ffd3e2 70%)}
+#s10 .msgcard{position:relative;z-index:3;animation:glow 3.2s ease-in-out infinite;overflow:hidden}
+#s10 .msgcard:before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,#ffffffcc,transparent 30%);animation:spin 7s linear infinite;opacity:.55;pointer-events:none}
+#s10 .msgcard p{position:relative}
+@keyframes glow{0%,100%{box-shadow:0 16px 40px #e8508a33,0 0 0 #ff8fb300}50%{box-shadow:0 18px 50px #e8508a55,0 0 46px #ff8fb3aa}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msgcard .w{display:inline-block;opacity:0;transform:translateY(14px) scale(.94);filter:blur(5px)}
+#s10.in .msgcard .w,.noanim .msgcard .w{animation:wordin .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.17s + .7s)}
+.noanim .msgcard .w{animation:none;opacity:1;transform:none;filter:none}
+@keyframes wordin{to{opacity:1;transform:none;filter:none}}
+#s10 .from{opacity:0;transition:opacity 1s}
+#s10.in .from{opacity:1}
+.fh{position:absolute;bottom:-40px;z-index:2;opacity:0;color:#ff7aa5;animation:none}
+#s10.in .fh{animation:fhrise linear infinite}
+@keyframes fhrise{0%{opacity:0;transform:translateY(0) scale(.7)}15%{opacity:.8}100%{opacity:0;transform:translateY(-112vh) rotate(20deg) scale(1.2)}}
+.sp{position:absolute;z-index:2;width:10px;height:10px;background:#ffd36e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0}
+#s10.in .sp{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.5) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.msgcard .w{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}#s10 .msgcard,#s10 .msgcard:before{animation:none}.fh,.sp{display:none}}
 </style></head>
 <body class="locked">
 <div id="gate">
@@ -182,4 +202,10 @@ if(shot){document.body.classList.add('noanim');
  else{g.style.display='none';document.body.classList.remove('locked');document.documentElement.style.scrollSnapType='none';
   document.querySelectorAll('section').forEach(s=>{if(s.id!=='s'+shot)s.style.display='none'})}}
 </script>
+
+<script>(function(){var s=document.getElementById('s10');if(!s)return;var p=s.querySelector('.msgcard p');var t=p.textContent;var parts=t.split(/(\s+)/),i=0;p.textContent='';
+parts.forEach(function(x){if(/^\s+$/.test(x)||x===''){p.appendChild(document.createTextNode(x))}else{var e=document.createElement('span');e.className='w';e.style.setProperty('--i',i++);e.textContent=x;p.appendChild(e)}});
+var hs=['\u2665','\u2661','\u273F','\u2665'];for(var k=0;k<14;k++){var h=document.createElement('i');h.className='fh';h.textContent=hs[k%4];h.style.left=(4+Math.random()*92)+'%';h.style.fontSize=(18+Math.random()*24)+'px';h.style.fontStyle='normal';h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=(Math.random()*6)+'s';s.appendChild(h)}
+for(var k=0;k<10;k++){var d=document.createElement('i');d.className='sp';d.style.left=(5+Math.random()*90)+'%';d.style.top=(8+Math.random()*84)+'%';d.style.animationDelay=(Math.random()*2.4)+'s';s.appendChild(d)}
+var f=s.querySelector('.tag');if(f)f.classList.add('from')})();</script>
 </body></html>
